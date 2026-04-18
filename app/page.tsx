@@ -8,7 +8,6 @@ import {
   useTransform, 
   useSpring, 
   useVelocity, 
-  useMomentum,
   AnimatePresence 
 } from "framer-motion";
 import { Hexagon, ArrowRight, Globe, Maximize2, MapPin } from "lucide-react";
@@ -57,7 +56,7 @@ export default function Home() {
     initial: { opacity: 0, y: 60, scale: 0.98 },
     whileInView: { opacity: 1, y: 0, scale: 1 },
     viewport: { once: true, margin: "-100px" },
-    transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
+    transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] as any } as const
   };
 
   return (
