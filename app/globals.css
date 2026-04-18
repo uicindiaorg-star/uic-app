@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #080808;
+  --surface: #131313;
+  --surface-dim: #0e0e0e;
+  --surface-high: #1a1a1a;
+  --gold: #C6A96B;
+  --gold-dim: #a08a52;
+  --gold-glow: rgba(198,169,107,0.15);
+  --porcelain: #F5F5F5;
+  --muted: #888;
+  --subtle: #444;
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-padding: clamp(24px, 8vw, 120px);
+  --section-gap: clamp(100px, 15vw, 240px);
+  --inner-gap: clamp(60px, 10vw, 160px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-high: var(--surface-high);
+  --color-porcelain: var(--porcelain);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--porcelain);
+  cursor: none;
+  overflow-x: hidden;
+  width: 100vw;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  position: relative;
+  line-height: 1.8;
+}
+
+/* TEXT FITTING UTILITIES */
+.text-fit {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+/* CUSTOM CURSOR */
+#cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(198, 169, 107, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* TYPOGRAPHY */
+.font-serif {
+  font-family: 'Newsreader', serif;
+}
+
+/* SHARED COMPONENTS */
+.gold-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: clamp(40px, 5vw, 72px) 0;
+}
+
+.input-line {
+  position: relative;
+  border-bottom: 1px solid var(--subtle);
+  margin-bottom: clamp(20px, 3vw, 36px);
+  transition: border-color 0.3s var(--ease-premium);
+}
+
+.input-line:focus-within {
+  border-bottom-color: var(--gold);
+}
+
+.input-line input, 
+.input-line textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 16px 0;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: var(--porcelain);
+  resize: none;
+}
+
+.input-line label {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  transition: all 0.3s var(--ease-premium);
+  pointer-events: none;
+}
+
+.input-line input:focus ~ label,
+.input-line input:not(:placeholder-shown) ~ label,
+.input-line textarea:focus ~ label,
+.input-line textarea:not(:placeholder-shown) ~ label {
+  top: -8px;
+  font-size: 10px;
+  color: var(--gold);
+}
+
+/* ANIMATIONS */
+@keyframes scrollpulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* UTILITIES */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* Scrollbar Hide */
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
 }
